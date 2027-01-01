@@ -1,0 +1,56 @@
+# Declarative Data Quality rules evaluated during Bronze -> Silver transformation.
+# Failing records are routed to silver/quarantine with exact rule name(s) instead of
+# silently being dropped or crashing the pipeline.
+
+rules:
+  required_not_null:
+    - session_id
+    - station_id
+    - session_start_ts
+    - session_end_ts
+    - session_status
+
+  ranges:
+    energy_kwh:
+      min: 0.0
+      max: 250.0
+    peak_power_kw:
+      min: 0.0
+      max: 350.0
+    ambient_temp_c:
+      min: -10.0
+      max: 60.0
+    battery_start_pct:
+      min: 0.0
+      max: 100.0
+    battery_end_pct:
+      min: 0.0
+      max: 100.0
+    duration_minutes:
+      min: 1.0
+      max: 1440.0
+
+  allowed_values:
+    session_status:
+      - COMPLETED
+      - INTERRUPTED
+      - FAULTED
+    payment_method:
+      - UPI
+      - RFID_Card
+      - Credit_Card
+      - Fleet_Wallet
+    vehicle_segment:
+      - Hatchback
+      - Sedan
+      - SUV
+      - Commercial_Fleet
+      - Two_Wheeler
+
+  cross_field_checks:
+    # COMPLETED sessions must deliver strictly positive energy
+    completed_positive_energy: true
+    # COMPLETED sessions must end with battery_end_pct >= battery_start_pct
+    completed_battery_increase: true
+    # station_id must exist in the station master snapshot
+    referential_integrity_station: true

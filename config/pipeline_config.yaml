@@ -1,0 +1,30 @@
+project:
+  name: "ChargePulse EV Charging Lakehouse"
+  version: "1.0.0"
+
+paths:
+  landing_dir: "data/landing"
+  bronze_dir: "data/lakehouse/bronze"
+  silver_dir: "data/lakehouse/silver"
+  gold_dir: "data/lakehouse/gold"
+  warehouse_db: "data/warehouse/chargepulse.duckdb"
+  explain_plan_file: "data/warehouse/spark_explain_plan.txt"
+
+spark:
+  app_name: "ChargePulse-EV-Lakehouse"
+  master: "local[2]"
+  shuffle_partitions: 4
+  timezone: "UTC"
+  driver_memory: "2g"
+
+business:
+  # India grid emission factor (~0.716 kg CO2 saved per kWh vs ICE equivalent proxy)
+  co2_kg_saved_per_kwh: 0.45
+  # Peak hours in local IST (08:00-11:00 and 18:00-22:00)
+  peak_hours_utc_offset: 5.5
+  peak_start_morning: 8
+  peak_end_morning: 11
+  peak_start_evening: 18
+  peak_end_evening: 22
+  peak_surge_multiplier: 1.25
+  sla_target_uptime_pct: 95.0

@@ -7,5 +7,6 @@ venv/
 data/
 *.duckdb
 *.duckdb.wal
+ChargePulse_Project_Guide.pdf
 .DS_Store
 Thumbs.db
